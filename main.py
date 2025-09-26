@@ -25,7 +25,7 @@ def add_task():
     if desc.strip() == "":
         messagebox.showwarning("Erreur", "La description est vide.")
         return
-    with engine.begin() as conn:  # <-- begin() instead of connect()
+    with engine.begin() as conn:
         conn.execute(insert(tasks).values(description=desc, status=False))
     entry.delete(0, tk.END)
     load_tasks()
@@ -45,7 +45,7 @@ def delete_task():
         messagebox.showwarning("Erreur", "Sélectionne une tâche à supprimer.")
         return
     task_id = int(listbox.get(selection[0]).split('.')[0])
-    with engine.begin() as conn:  # commit after delete
+    with engine.begin() as conn:  
         conn.execute(delete(tasks).where(tasks.c.id == task_id))
     load_tasks()
 
@@ -64,7 +64,7 @@ def mark_done():
 
 
 root = tk.Tk()
-root.title("To-Do List (Débutant)")
+root.title("To-Do List")
 root.geometry("400x400")
 
 entry = tk.Entry(root, width=30)
@@ -85,6 +85,6 @@ btn_delete.pack(pady=5)
 btn_refresh = tk.Button(root, text="Rafraîchir", command=load_tasks)
 btn_refresh.pack(pady=5)
 
-load_tasks()
 
+load_tasks()
 root.mainloop()
